@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel</title>
+  <link rel="stylesheet" href="./resources/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">Sentinel</div>
+    <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">
+      <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"></circle>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+      </svg>
+      <svg class="moon-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <main class="main-wrapper">
+    
+    <section id="landingView" class="view-section active">
+      <div class="hero-content">
+        <div class="hero-icon">
+          <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h1>Practical Password Auditing Tool</h1>
+        <p>Audit your security instantly with our privacy-first, local analysis tool.</p>
+        <button id="startBtn" class="primary-btn">Analyze My Password</button>
+      </div>
+    </section>
+
+    <section id="modeView" class="view-section hidden">
+      <div class="header-group">
+        <h2>Choose Interface</h2>
+        <p>Select the level of detail that fits your needs.</p>
+      </div>
+      
+      <div class="selection-grid">
+        <button class="selection-card simple" onclick="startApp('simple')">
+          <div class="card-content">
+            <div class="icon-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="text-group">
+              <h3>Simple</h3>
+              <p>Plain English feedback. Best for quick checks.</p>
+            </div>
+          </div>
+          <div class="card-arrow">→</div>
+        </button>
+
+        <button class="selection-card advanced" onclick="startApp('advanced')">
+          <div class="card-content">
+            <div class="icon-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+            </div>
+            <div class="text-group">
+              <h3>Advanced</h3>
+              <p>JSON metrics.</p>
+            </div>
+          </div>
+          <div class="card-arrow">→</div>
+        </button>
+      </div>
+      
+      <button onclick="goHome()" class="text-btn">Back</button>
+    </section>
+
+    <section id="appView" class="view-section hidden">
+      <div class="app-card">
+        <div class="card-header">
+          <button onclick="goHome()" class="icon-btn" title="Back">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <span id="modeBadge" class="badge">Simple Mode</span>
+        </div>
+
+        <div class="input-group">
+          <input id="pwd" type="password" placeholder="Type password here..." autocomplete="new-password">
+          <div class="strength-meter">
+            <div id="strengthBar" class="strength-fill"></div>
+          </div>
+        </div>
+
+        <div id="resultsArea" class="results fade-in hidden">
+          
+          <div class="score-row">
+            <div class="score-text">
+              <span class="label">Strength</span>
+              <h3 id="scoreText">Strong</h3>
+            </div>
+            <div class="score-text right">
+              <span class="label">Time to Crack</span>
+              <h3 id="crackTime">Centuries</h3>
+            </div>
+          </div>
+
+          <div id="breachBox" class="status-box neutral">
+            <span class="icon" id="breachIcon">🛡️</span>
+            <span id="breachText">Checking databases...</span>
+          </div>
+
+          <div class="feedback-box">
+            <p id="feedbackMain" class="feedback-main">Good job.</p>
+            <p id="feedbackSub" class="feedback-sub"></p>
+          </div>
+
+          <div id="advancedToggle" class="hidden">
+            <details class="tech-details">
+              <summary>Technical Data</summary>
+              <div class="code-block">
+                <p><strong>Guesses (log10):</strong> <span id="advGuesses">0</span></p>
+                <div class="json-wrapper">
+                  <pre id="consoleOut">{}</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <script src="./resources/script.js"></script>
+  <script src="./resources/zxcvbn.js"></script>
+  <script src="./resources/sha.js"></script>
+
+
+</body>
+</html>
